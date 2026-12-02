@@ -3,7 +3,6 @@ package day2
 
 import (
 	"slices"
-	"strings"
 
 	"github.com/gombrii/Advent-of-code/shared/parse"
 )
@@ -11,23 +10,12 @@ import (
 func Part2(data []byte) any {
 	path := parse.String(data)
 
-	return length(rearrange(path))
-}
-
-func rearrange(path string) string {
-	count := make(map[rune]int)
-	for _, wp := range path {
-		count[wp]++
-	}
-
 	order := land[:1] + reverse(land[1:])
 
-	var rearranged string
-	for _, wp := range order {
-		rearranged += strings.Repeat(string(wp), count[wp])
-	}
+	lenSame := (len(path) - len(land)) * 6
+	lenVar := length(order)
 
-	return rearranged
+	return lenSame + lenVar
 }
 
 func reverse(s string) string {

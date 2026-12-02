@@ -8,9 +8,9 @@ const land = "roygbv"
 func length(path string) int {
 	var pos, length int
 	for _, wp := range path {
-		wpPos := strings.IndexRune(land, wp)
-		length += dist(pos, wpPos)
-		pos = wpPos
+		next := strings.IndexRune(land, wp)
+		length += dist(pos, next)
+		pos = next
 	}
 
 	return length
