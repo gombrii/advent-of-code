@@ -3,7 +3,6 @@
 package parse
 
 import (
-	"bytes"
 	"strings"
 )
 
@@ -33,9 +32,4 @@ func Matrix(data []byte) [][]string {
 	}
 
 	return matrix
-}
-
-// Deprecated: Use Matrix instead
-func OldBadMatrix(data []byte) [][]byte {
-	return bytes.Split(data, []byte("\n"))
 }

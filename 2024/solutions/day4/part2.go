@@ -1,12 +1,7 @@
 package day4
 
-import (
-	"github.com/gombrii/Advent-of-code/shared/matrices"
-	"github.com/gombrii/Advent-of-code/shared/parse"
-)
-
 func Part2(data []byte) any {
-	in := parse.OldBadMatrix(data)
+	in := parseMatrix(data)
 
 	occ := countX(in)
 
@@ -27,10 +22,10 @@ func countX(matrix [][]byte) int {
 
 func xmas(view [][]byte) bool {
 	neg, pos := make([]byte, 3), make([]byte, 3)
-	for i, val := range matrices.DiagNegY(view, 0) {
+	for i, val := range iterDiagNegY(view, 0) {
 		neg[i] = val
 	}
-	for i, val := range matrices.DiagPosY(view, 0) {
+	for i, val := range iterDiagPosY(view, 0) {
 		pos[i] = val
 	}
 

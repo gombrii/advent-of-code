@@ -19,7 +19,8 @@ func (v Vec[T]) Sub(other Vec[T]) Vec[T] {
 	}
 }
 
-func (v Vec[T]) Red() Vec[int] {
+// Reduce returns the shortest possible integer vector that is parallell to the original vector v.
+func (v Vec[T]) Reduce() Vec[int] {
 	gdc := gcd(int(v.X), int(v.Y))
 	return Vec[int]{
 		X: int(v.X) / gdc,

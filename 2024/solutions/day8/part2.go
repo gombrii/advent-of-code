@@ -20,7 +20,7 @@ func findWithHarmonics(catalogue catalogue, boundX int, boundY int) map[dat.Vec[
 	for _, antennae := range catalogue {
 		for i, antenna := range antennae {
 			for _, other := range antennae[i+1:] {
-				dir := antenna.Sub(other).Red()
+				dir := antenna.Sub(other).Reduce()
 
 				anti := antenna
 				for anti.X >= 0 && anti.Y >= 0 && anti.X < boundX && anti.Y < boundY {

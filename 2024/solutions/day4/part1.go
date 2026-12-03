@@ -2,16 +2,13 @@ package day4
 
 import (
 	"regexp"
-
-	"github.com/gombrii/Advent-of-code/shared/matrices"
-	"github.com/gombrii/Advent-of-code/shared/parse"
 )
 
 var forw = regexp.MustCompile("XMAS")
 var bacw = regexp.MustCompile("SAMX")
 
 func Part1(data []byte) any {
-	in := parse.OldBadMatrix(data)
+	in := parseMatrix(data)
 
 	hor := in
 	ver := ver(in)
@@ -26,7 +23,7 @@ func Part1(data []byte) any {
 func ver(matrix [][]byte) [][]byte {
 	out := blankCopy(matrix)
 	for x := range matrix[0] {
-		for y, val := range matrices.Ver(matrix, x) {
+		for y, val := range iterVer(matrix, x) {
 			out[x][y] = val
 		}
 		//render.Animate(20, fmt.Sprintf("ver X start (%d): %s\n", x, string(out[x]))) // Debug output
@@ -38,7 +35,7 @@ func diagNeg(matrix [][]byte) [][]byte {
 	out := make([][]byte, 0, len(matrix)*2)
 	for x := range matrix[0] {
 		outRow := make([]byte, 0, len(matrix)*2)
-		for _, val := range matrices.DiagNegX(matrix, x) {
+		for _, val := range iterDiagNegX(matrix, x) {
 			outRow = append(outRow, val)
 		}
 		//render.Animate(20, fmt.Sprintf("diagNeg X start (%d): %s\n", x, string(outRow))) // Debug output
@@ -46,7 +43,7 @@ func diagNeg(matrix [][]byte) [][]byte {
 	}
 	for y := 1; y < len(matrix); y++ {
 		outRow := make([]byte, 0, len(matrix)*2)
-		for _, val := range matrices.DiagNegY(matrix, y) {
+		for _, val := range iterDiagNegY(matrix, y) {
 			outRow = append(outRow, val)
 		}
 		//render.Animate(20, fmt.Sprintf("diagNeg Y start (%d): %s\n", y, string(outRow))) // Debug output
@@ -60,7 +57,7 @@ func diagPos(matrix [][]byte) [][]byte {
 	out := make([][]byte, 0, len(matrix)*2)
 	for x := range matrix[0] {
 		outRow := make([]byte, 0, len(matrix)*2)
-		for _, val := range matrices.DiagPosX(matrix, x) {
+		for _, val := range iterDiagPosX(matrix, x) {
 			outRow = append(outRow, val)
 		}
 		//render.Animate(20, fmt.Sprintf("diagPos X start (%d): %s\n", x, string(outRow))) // Debug output
@@ -68,7 +65,7 @@ func diagPos(matrix [][]byte) [][]byte {
 	}
 	for y := 1; y < len(matrix); y++ {
 		outRow := make([]byte, 0, len(matrix)*2)
-		for _, val := range matrices.DiagPosY(matrix, y) {
+		for _, val := range iterDiagPosY(matrix, y) {
 			outRow = append(outRow, val)
 		}
 		//render.Animate(20, fmt.Sprintf("diagPos Y start (%d): %s\n", y, string(outRow))) // Debug output
